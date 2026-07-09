@@ -197,7 +197,7 @@ Always test restore on staging before relying on it in production.
 
 ## Assumptions
 
-- Single-company deployment; `company` defaults from user/全局 settings
+- Single-company deployment; `company` defaults from user/global settings
 - One `sales_officer` per case; no multi-owner collaboration
 - ERPNext v15 on MariaDB 10.6+ via standard bench
 - Roles assigned explicitly to users (not auto-assigned by department)
