@@ -84,7 +84,9 @@ def validate_separation_of_duties(
 	if action not in SEPARATION_OF_DUTIES_ACTIONS:
 		return
 
-	if doc.sales_officer == user and BusinessRole.SYSTEM_MANAGER not in frappe.get_roles(user):
+	from cryocord_crm.utils.permissions import creator_cannot_review
+
+	if creator_cannot_review(doc, user) and BusinessRole.SYSTEM_MANAGER not in frappe.get_roles(user):
 		frappe.throw(
 			_("You cannot approve or reject a case you created."),
 			frappe.PermissionError,

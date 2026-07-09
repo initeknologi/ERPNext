@@ -66,5 +66,5 @@ Amounts are computed in **Python** (`validate`) and mirrored in **JS** for respo
 
 - [x] Workflow state machine with controlled transition API
 - [x] Separation of duties (creator cannot approve/reject)
-- [ ] DocPerm fixtures for Sales Officer / Operations Manager
+- [x] DocPerm + `has_permission` for Sales Officer / Operations Manager
 - [ ] Append-only audit log DocType
