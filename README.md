@@ -78,7 +78,7 @@ Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `a
 - [x] Custom Frappe app scaffold (`cryocord_crm`)
 - [x] Bench setup scripts
 - [x] Workflow constants & transition map
-- [ ] Data model (Storage Onboarding + child table)
+- [x] Data model (Storage Onboarding + Requested Package child table)
 - [ ] Workflow & server-side transition guards
 - [ ] Role permissions & separation of duties
 - [ ] Append-only audit log
@@ -89,6 +89,8 @@ Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `a
 ## Reference
 
 Assessment brief: [`docs/CryoCord_ERPFrappe_Assessment.pdf`](docs/CryoCord_ERPFrappe_Assessment.pdf)
+
+Data model design: [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md)
 
 ## Submission
 
