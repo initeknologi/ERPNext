@@ -53,7 +53,7 @@ Enforced via `has_permission` + `permission_query_conditions` on `Onboarding Aud
 ## API
 
 ```bash
-POST /api/method/cryocord_crm.api.onboarding.get_onboarding_status
+POST /api/method/cryocord_crm.api.onboarding.get_storage_onboarding_status
 { "name": "SOB-2026-00001" }
 ```
 

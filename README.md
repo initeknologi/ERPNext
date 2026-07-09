@@ -83,8 +83,8 @@ Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `a
 - [x] Role permissions & separation of duties
 - [x] Append-only audit log
 - [x] Report (Pending Approvals by Age)
-- [ ] Whitelisted REST API endpoint (status + audit — partial via `get_onboarding_status`)
-- [ ] Design rationale README sections
+- [x] Whitelisted REST API endpoint (`get_storage_onboarding_status`)
+- [ ] Design rationale README sections (production-readiness note)
 
 ## Reference
 
@@ -99,6 +99,8 @@ Role & permission matrix: [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md)
 Audit log design: [`docs/AUDIT_LOG.md`](docs/AUDIT_LOG.md)
 
 Reports: [`docs/REPORTS.md`](docs/REPORTS.md)
+
+REST API: [`docs/API.md`](docs/API.md)
 
 ## Role & Permission Matrix
 
