@@ -3,13 +3,30 @@ drive_folder.html
 drive_file.html
 CryoCord_ERPFrappe_Assessment2.pdf
 
-# Python / Frappe (for future app development)
-__pycache__/
-*.py[cod]
-*.egg-info/
-.env
-.venv/
-node_modules/
+# Frappe bench (local development)
+frappe-bench/
 sites/
 logs/
 *.log
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# App-level duplicate (merged into root)
+cryocord_app.gitignore

@@ -2,15 +2,83 @@
 
 Technical exercise submission for **ERPNext / Frappe Systems Developer** at PT CryoCord Indonesia.
 
+This repository is a **custom Frappe app** (`cryocord_crm`) targeting **ERPNext v15**, implementing the CRM / customer-operations onboarding workflow described in the assessment brief.
+
 ## Scenario
 
-CRM / customer-operations workflow: client onboarding from CRM handover through approval to "ready for storage agreement", with proper permissions, audit trail, and REST API.
+When a prospective client moves from "interested" to "signed up for long-term storage," a sales officer requests operations approval for packages, pricing, and discounts. Today this happens over email with no audit trail. This app models that lifecycle inside ERPNext — from CRM handover through approval to "ready for storage agreement."
 
-## Status
+## Quick Install
+
+Requires an existing [Bench](https://github.com/frappe/bench) with ERPNext v15:
+
+```bash
+cd $PATH_TO_YOUR_BENCH
+bench get-app https://github.com/initeknologi/ERPNext --branch main
+bench --site your-site.localhost install-app cryocord_crm
+bench migrate
+```
+
+## Local Development (Linux / WSL2)
+
+Frappe bench runs on Linux. On Windows, use **WSL2** (Ubuntu 22.04+ recommended):
+
+```bash
+# 1. Install WSL (from PowerShell as Administrator)
+wsl --install -d Ubuntu-22.04
+
+# 2. Inside WSL, install system dependencies
+sudo apt update && sudo apt install -y python3-dev python3-pip python3-venv \
+  git mariadb-server redis-server nodejs npm
+
+# 3. Bootstrap bench + ERPNext + this app
+chmod +x scripts/setup-bench.sh
+./scripts/setup-bench.sh
+
+# 4. Start dev server
+cd ~/frappe-bench && bench start
+```
+
+Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `admin`).
+
+## App Structure
+
+```
+.
+├── cryocord_crm/              # Frappe app package
+│   ├── api/                   # Whitelisted REST endpoints
+│   ├── config/                # Desktop module config
+│   ├── cryocord_crm/          # Business module (DocTypes, reports)
+│   ├── patches/               # Database migration patches
+│   ├── utils/                 # Constants, shared helpers
+│   ├── hooks.py               # App integration (fixtures, doc_events)
+│   ├── install.py             # Post-install ERPNext validation
+│   └── patches.txt            # Patch registry
+├── docs/                      # Assessment brief PDF
+├── scripts/                   # Bench bootstrap scripts
+└── pyproject.toml             # Build config + frappe-dependencies
+```
+
+## Best Practices Applied
+
+| Practice | Implementation |
+|---|---|
+| Upgrade-safe | Custom app only — no ERPNext core edits |
+| ERPNext reuse | `required_apps = ["erpnext"]`, links to standard `Customer` |
+| Fixtures | Role/permission fixtures prepared in `hooks.py` |
+| Patches | `patches.txt` with pre/post model sync sections |
+| Type safety | `export_python_type_annotations = True` |
+| API discipline | `require_type_annotated_api_methods = True` |
+| Linting | Ruff config in `pyproject.toml`, `.editorconfig` |
+| Separation of duties | `BusinessRole` constants + server-side enforcement (next step) |
+
+## Progress
 
 - [x] Repository initialized
-- [ ] Custom Frappe app
-- [ ] Data model (parent DocType + child table)
+- [x] Custom Frappe app scaffold (`cryocord_crm`)
+- [x] Bench setup scripts
+- [x] Workflow constants & transition map
+- [ ] Data model (Storage Onboarding + child table)
 - [ ] Workflow & server-side transition guards
 - [ ] Role permissions & separation of duties
 - [ ] Append-only audit log
@@ -20,8 +88,14 @@ CRM / customer-operations workflow: client onboarding from CRM handover through 
 
 ## Reference
 
-Assessment brief: `CryoCord_ERPFrappe_Assessment.pdf`
+Assessment brief: [`docs/CryoCord_ERPFrappe_Assessment.pdf`](docs/CryoCord_ERPFrappe_Assessment.pdf)
 
 ## Submission
 
-Public GitHub repository link will be emailed to `aiprojects@cryocord.com.my` along with CV.
+Public GitHub repository: https://github.com/initeknologi/ERPNext
+
+Email CV + GitHub link to `aiprojects@cryocord.com.my` along with Jobstreet application.
+
+## License
+
+MIT — see [`license.txt`](license.txt)

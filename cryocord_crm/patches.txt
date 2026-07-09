@@ -1,0 +1,7 @@
+[pre_model_sync]
+# Patches executed before DocTypes are migrated.
+# https://docs.frappe.io/framework/user/en/database-migrations
+
+[post_model_sync]
+# Patches executed after DocTypes are migrated.
+# cryocord_crm.patches.v0_1.setup_roles_and_permissions
