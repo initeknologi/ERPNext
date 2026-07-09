@@ -1,0 +1,22 @@
+[
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "home_page": "",
+  "is_custom": 1,
+  "modified": "2026-07-09 22:00:00.000000",
+  "name": "Sales Officer",
+  "restrict_to_domain": "",
+  "role_name": "Sales Officer"
+ },
+ {
+  "desk_access": 1,
+  "doctype": "Role",
+  "home_page": "",
+  "is_custom": 1,
+  "modified": "2026-07-09 22:00:00.000000",
+  "name": "Operations Manager",
+  "restrict_to_domain": "",
+  "role_name": "Operations Manager"
+ }
+]

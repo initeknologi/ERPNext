@@ -79,8 +79,8 @@ Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `a
 - [x] Bench setup scripts
 - [x] Workflow constants & transition map
 - [x] Data model (Storage Onboarding + Requested Package child table)
-- [ ] Workflow & server-side transition guards
-- [ ] Role permissions & separation of duties
+- [x] Workflow state machine & server-side transition guards
+- [ ] Role permissions (DocPerm fixtures)
 - [ ] Append-only audit log
 - [ ] Report
 - [ ] Whitelisted REST API endpoint
@@ -91,6 +91,8 @@ Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `a
 Assessment brief: [`docs/CryoCord_ERPFrappe_Assessment.pdf`](docs/CryoCord_ERPFrappe_Assessment.pdf)
 
 Data model design: [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md)
+
+Workflow state machine: [`docs/WORKFLOW.md`](docs/WORKFLOW.md)
 
 ## Submission
 
