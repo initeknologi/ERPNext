@@ -54,3 +54,20 @@ def get_workflow_actions(name: str) -> dict:
 		"workflow_state": doc.workflow_state,
 		"allowed_actions": get_allowed_actions(doc),
 	}
+
+
+@frappe.whitelist()
+def get_onboarding_status(name: str) -> dict:
+	"""Return current workflow state and append-only audit history for a case."""
+	from cryocord_crm.utils.audit import get_audit_history
+
+	doc = frappe.get_doc("Storage Onboarding", name)
+	doc.check_permission("read")
+
+	return {
+		"name": doc.name,
+		"workflow_state": doc.workflow_state,
+		"customer": doc.customer,
+		"sales_officer": doc.sales_officer,
+		"audit_history": get_audit_history(name),
+	}

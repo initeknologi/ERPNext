@@ -83,6 +83,19 @@ class StorageOnboarding(Document):
 	def before_save(self) -> None:
 		self._stamp_workflow_metadata()
 
+	def after_insert(self) -> None:
+		self._log_creation_audit_entry()
+
+	def _log_creation_audit_entry(self) -> None:
+		from cryocord_crm.utils.audit import log_audit_entry
+
+		log_audit_entry(
+			storage_onboarding=self.name,
+			action="create",
+			from_state=None,
+			to_state=self.workflow_state,
+		)
+
 	def _set_defaults(self) -> None:
 		if not self.company:
 			self.company = frappe.defaults.get_user_default("Company") or frappe.db.get_single_value(

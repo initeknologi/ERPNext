@@ -81,9 +81,9 @@ Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `a
 - [x] Data model (Storage Onboarding + Requested Package child table)
 - [x] Workflow state machine & server-side transition guards
 - [x] Role permissions & separation of duties
-- [ ] Append-only audit log
+- [x] Append-only audit log
 - [ ] Report
-- [ ] Whitelisted REST API endpoint
+- [ ] Whitelisted REST API endpoint (status + audit — partial via `get_onboarding_status`)
 - [ ] Design rationale README sections
 
 ## Reference
@@ -95,6 +95,8 @@ Data model design: [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md)
 Workflow state machine: [`docs/WORKFLOW.md`](docs/WORKFLOW.md)
 
 Role & permission matrix: [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md)
+
+Audit log design: [`docs/AUDIT_LOG.md`](docs/AUDIT_LOG.md)
 
 ## Role & Permission Matrix
 
