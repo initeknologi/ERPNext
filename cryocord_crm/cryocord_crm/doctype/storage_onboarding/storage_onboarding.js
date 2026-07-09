@@ -69,7 +69,7 @@ function setup_audit_history_button(frm) {
 
 	frm.add_custom_button(__("Audit History"), () => {
 		frappe.call({
-			method: "cryocord_crm.api.onboarding.get_onboarding_status",
+			method: "cryocord_crm.api.onboarding.get_storage_onboarding_status",
 			args: { name: frm.doc.name },
 			callback(r) {
 				if (!r.message) {

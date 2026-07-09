@@ -39,7 +39,15 @@ def log_audit_entry(
 
 def get_audit_history(storage_onboarding: str) -> list[dict]:
 	"""Return ordered audit entries for a Storage Onboarding case."""
-	return frappe.get_all(
+	return get_audit_history_for_user(storage_onboarding, frappe.session.user)
+
+
+def get_audit_history_for_user(storage_onboarding: str, user: str | None = None) -> list[dict]:
+	"""Return audit entries visible to the given user (permission-aware)."""
+	user = user or frappe.session.user
+
+	# Permission-aware ORM — respects Onboarding Audit Log has_permission hooks.
+	return frappe.get_list(
 		"Onboarding Audit Log",
 		filters={"storage_onboarding": storage_onboarding},
 		fields=[
@@ -53,4 +61,5 @@ def get_audit_history(storage_onboarding: str) -> list[dict]:
 			"creation",
 		],
 		order_by="performed_on asc, creation asc",
+		limit_page_length=0,
 	)
