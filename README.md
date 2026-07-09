@@ -82,7 +82,7 @@ Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `a
 - [x] Workflow state machine & server-side transition guards
 - [x] Role permissions & separation of duties
 - [x] Append-only audit log
-- [ ] Report
+- [x] Report (Pending Approvals by Age)
 - [ ] Whitelisted REST API endpoint (status + audit — partial via `get_onboarding_status`)
 - [ ] Design rationale README sections
 
@@ -97,6 +97,8 @@ Workflow state machine: [`docs/WORKFLOW.md`](docs/WORKFLOW.md)
 Role & permission matrix: [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md)
 
 Audit log design: [`docs/AUDIT_LOG.md`](docs/AUDIT_LOG.md)
+
+Reports: [`docs/REPORTS.md`](docs/REPORTS.md)
 
 ## Role & Permission Matrix
 
