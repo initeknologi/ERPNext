@@ -70,7 +70,7 @@ Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `a
 | Type safety | `export_python_type_annotations = True` |
 | API discipline | `require_type_annotated_api_methods = True` |
 | Linting | Ruff config in `pyproject.toml`, `.editorconfig` |
-| Separation of duties | `BusinessRole` constants + server-side enforcement (next step) |
+| Separation of duties | DocPerm + `has_permission` + workflow guards |
 
 ## Progress
 
@@ -80,7 +80,7 @@ Open `http://cryocord.localhost:8000` (default credentials: `Administrator` / `a
 - [x] Workflow constants & transition map
 - [x] Data model (Storage Onboarding + Requested Package child table)
 - [x] Workflow state machine & server-side transition guards
-- [ ] Role permissions (DocPerm fixtures)
+- [x] Role permissions & separation of duties
 - [ ] Append-only audit log
 - [ ] Report
 - [ ] Whitelisted REST API endpoint
@@ -93,6 +93,17 @@ Assessment brief: [`docs/CryoCord_ERPFrappe_Assessment.pdf`](docs/CryoCord_ERPFr
 Data model design: [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md)
 
 Workflow state machine: [`docs/WORKFLOW.md`](docs/WORKFLOW.md)
+
+Role & permission matrix: [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md)
+
+## Role & Permission Matrix
+
+| Business role | Frappe role | Create | Edit draft (own) | Approve | Reject | Close | Separation rule | Enforcement |
+|---|---|:---:|:---:|:---:|:---:|:---:|---|---|
+| Sales Officer | Sales Officer | ✓ | ✓ | ✗ | ✗ | ✗ | Cannot approve/reject own case | DocPerm + Python |
+| Operations Manager | Operations Manager | ✗ | ✗ | ✓ | ✓ | ✓ | Cannot approve/reject if creator | DocPerm + Python |
+
+Full matrix with all transitions: [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md)
 
 ## Submission
 

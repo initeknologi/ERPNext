@@ -228,3 +228,19 @@ class StorageOnboarding(Document):
 
 		if self.workflow_state != OnboardingState.REJECTED:
 			self.rejection_reason = None
+
+
+def has_permission(
+	doc: "StorageOnboarding | None",
+	ptype: str,
+	user: str | None = None,
+) -> bool | None:
+	from cryocord_crm.utils.permissions import has_storage_onboarding_permission
+
+	return has_storage_onboarding_permission(doc, ptype, user)
+
+
+def get_permission_query_conditions(user: str | None = None) -> str | None:
+	from cryocord_crm.utils.permissions import get_storage_onboarding_permission_query_conditions
+
+	return get_storage_onboarding_permission_query_conditions(user)
