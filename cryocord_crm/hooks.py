@@ -24,10 +24,12 @@ fixtures = [
 # Scripted permission checks — enforced at server level, not UI-only.
 has_permission = {
 	"Storage Onboarding": "cryocord_crm.cryocord_crm.doctype.storage_onboarding.storage_onboarding.has_permission",
+	"Onboarding Audit Log": "cryocord_crm.cryocord_crm.doctype.onboarding_audit_log.onboarding_audit_log.has_permission",
 }
 
 permission_query_conditions = {
 	"Storage Onboarding": "cryocord_crm.cryocord_crm.doctype.storage_onboarding.storage_onboarding.get_permission_query_conditions",
+	"Onboarding Audit Log": "cryocord_crm.cryocord_crm.doctype.onboarding_audit_log.onboarding_audit_log.get_permission_query_conditions",
 }
 
 # Scheduler (optional, out of scope for minimum submission)

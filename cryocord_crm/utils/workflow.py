@@ -164,6 +164,18 @@ def apply_workflow_action(
 	doc.workflow_state = target_state
 	doc.save()
 
+	from cryocord_crm.utils.audit import log_audit_entry
+
+	audit_reason = doc.rejection_reason if action == WorkflowAction.REJECT else None
+	log_audit_entry(
+		storage_onboarding=doc.name,
+		action=action,
+		from_state=previous_state,
+		to_state=doc.workflow_state,
+		reason=audit_reason,
+		performed_by=user,
+	)
+
 	return {
 		"name": doc.name,
 		"action": action,

@@ -1,5 +1,6 @@
 """Shared utilities for CryoCord CRM."""
 
+from cryocord_crm.utils.audit import get_audit_history, log_audit_entry
 from cryocord_crm.utils.constants import (
 	ACTION_ALLOWED_ROLES,
 	ACTION_TARGETS,
@@ -48,11 +49,13 @@ __all__ = [
 	"can_write",
 	"creator_cannot_review",
 	"get_allowed_actions",
+	"get_audit_history",
 	"get_storage_onboarding_permission_query_conditions",
 	"has_storage_onboarding_permission",
 	"is_creator",
 	"is_data_locked_state",
 	"is_immutable_state",
+	"log_audit_entry",
 	"requires_packages",
 	"validate_action_permission",
 	"validate_direct_state_change",

@@ -40,6 +40,7 @@ frappe.ui.form.on("Storage Onboarding", {
 		toggle_rejection_reason(frm);
 		set_field_editability(frm);
 		setup_workflow_actions(frm);
+		setup_audit_history_button(frm);
 	},
 });
 
@@ -60,6 +61,62 @@ frappe.ui.form.on("Requested Package", {
 		calculate_total_amount(frm);
 	},
 });
+
+function setup_audit_history_button(frm) {
+	if (frm.is_new()) {
+		return;
+	}
+
+	frm.add_custom_button(__("Audit History"), () => {
+		frappe.call({
+			method: "cryocord_crm.api.onboarding.get_onboarding_status",
+			args: { name: frm.doc.name },
+			callback(r) {
+				if (!r.message) {
+					return;
+				}
+				show_audit_history_dialog(r.message);
+			},
+		});
+	}, __("View"));
+}
+
+function show_audit_history_dialog(data) {
+	const rows = (data.audit_history || [])
+		.map(
+			(row) => `<tr>
+				<td>${frappe.datetime.str_to_user(row.performed_on)}</td>
+				<td>${frappe.utils.escape_html(row.action)}</td>
+				<td>${frappe.utils.escape_html(row.from_state || "-")}</td>
+				<td>${frappe.utils.escape_html(row.to_state)}</td>
+				<td>${frappe.utils.escape_html(row.performed_by)}</td>
+				<td>${frappe.utils.escape_html(row.reason || "")}</td>
+			</tr>`,
+		)
+		.join("");
+
+	const html = `<table class="table table-bordered">
+		<thead>
+			<tr>
+				<th>${__("When")}</th>
+				<th>${__("Action")}</th>
+				<th>${__("From")}</th>
+				<th>${__("To")}</th>
+				<th>${__("By")}</th>
+				<th>${__("Reason")}</th>
+			</tr>
+		</thead>
+		<tbody>${rows || `<tr><td colspan="6">${__("No audit entries")}</td></tr>`}</tbody>
+	</table>`;
+
+	const dialog = new frappe.ui.Dialog({
+		title: __("Audit History — {0}", [data.name]),
+		fields: [{ fieldtype: "HTML", fieldname: "audit_html" }],
+		size: "large",
+	});
+	dialog.fields_dict.audit_html.$wrapper.html(html);
+	dialog.show();
+}
 
 function setup_workflow_actions(frm) {
 	if (frm.is_new()) {
