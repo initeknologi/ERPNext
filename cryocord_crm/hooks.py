@@ -26,14 +26,6 @@ fixtures = [
 	# },
 ]
 
-# Document Events — wired up when DocTypes are implemented.
-# doc_events = {
-# 	"Storage Onboarding": {
-# 		"validate": "cryocord_crm.cryocord_crm.doctype.storage_onboarding.storage_onboarding.validate",
-# 		"before_save": "cryocord_crm.cryocord_crm.doctype.storage_onboarding.storage_onboarding.before_save",
-# 	},
-# }
-
 # Scripted permission checks — enforced at server level, not UI-only.
 # has_permission = {
 # 	"Storage Onboarding": "cryocord_crm.cryocord_crm.doctype.storage_onboarding.storage_onboarding.has_permission",
