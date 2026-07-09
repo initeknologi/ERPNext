@@ -14,16 +14,11 @@ required_apps = ["erpnext"]
 after_install = "cryocord_crm.install.after_install"
 
 # Fixtures are version-controlled and synced on `bench migrate`.
-# Roles and DocPerms will be added here once DocTypes are implemented.
 fixtures = [
-	# {
-	# 	"dt": "Role",
-	# 	"filters": [["name", "in", ["Sales Officer", "Operations Manager"]]],
-	# },
-	# {
-	# 	"dt": "Custom DocPerm",
-	# 	"filters": [["parent", "in", ["Sales Officer", "Operations Manager"]]],
-	# },
+	{
+		"dt": "Role",
+		"filters": [["name", "in", ["Sales Officer", "Operations Manager"]]],
+	},
 ]
 
 # Scripted permission checks — enforced at server level, not UI-only.

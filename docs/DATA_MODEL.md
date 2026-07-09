@@ -64,7 +64,7 @@ Amounts are computed in **Python** (`validate`) and mirrored in **JS** for respo
 
 ## Next Steps
 
-- [ ] Role permissions (Sales Officer, Operations Manager)
-- [ ] Separation of duties (creator cannot approve)
+- [x] Workflow state machine with controlled transition API
+- [x] Separation of duties (creator cannot approve/reject)
+- [ ] DocPerm fixtures for Sales Officer / Operations Manager
 - [ ] Append-only audit log DocType
-- [ ] Custom workflow actions / API transition methods

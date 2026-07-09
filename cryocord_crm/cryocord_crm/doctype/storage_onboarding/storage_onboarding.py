@@ -8,11 +8,15 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt, now_datetime
 
-from cryocord_crm.utils.constants import OnboardingState
+from cryocord_crm.utils.constants import OnboardingState, WorkflowAction
 from cryocord_crm.utils.pricing import calculate_package_amounts
 from cryocord_crm.utils.workflow import (
+	is_data_locked_state,
 	is_immutable_state,
 	requires_packages,
+	validate_action_permission,
+	validate_direct_state_change,
+	validate_separation_of_duties,
 	validate_state_transition,
 )
 
@@ -74,7 +78,7 @@ class StorageOnboarding(Document):
 		self._validate_packages()
 		self._validate_workflow_transition()
 		self._validate_business_rules()
-		self._validate_immutable_fields()
+		self._validate_locked_fields()
 
 	def before_save(self) -> None:
 		self._stamp_workflow_metadata()
@@ -128,26 +132,38 @@ class StorageOnboarding(Document):
 				frappe.throw(_("Amount cannot be negative on row {0}.").format(row.idx))
 
 	def _validate_workflow_transition(self) -> None:
-		if self.is_new():
+		previous_state = None if self.is_new() else frappe.db.get_value(
+			self.doctype, self.name, "workflow_state"
+		)
+
+		validate_direct_state_change(self, previous_state)
+
+		if self.is_new() or not previous_state or previous_state == self.workflow_state:
 			return
 
-		previous_state = frappe.db.get_value(self.doctype, self.name, "workflow_state")
 		validate_state_transition(previous_state, self.workflow_state)
 
+		action = getattr(self.flags, "workflow_action", None)
+		if action:
+			validate_action_permission(action, frappe.session.user)
+			validate_separation_of_duties(self, action, frappe.session.user)
+
 	def _validate_business_rules(self) -> None:
-		if self.workflow_state == OnboardingState.REJECTED and not self.rejection_reason:
+		action = getattr(self.flags, "workflow_action", None)
+
+		if action == WorkflowAction.REJECT and not self.rejection_reason:
 			frappe.throw(_("Rejection reason is required when rejecting an onboarding case."))
 
 		if self.workflow_state in (OnboardingState.APPROVED, OnboardingState.READY, OnboardingState.CLOSED):
 			if flt(self.total_amount) <= 0:
 				frappe.throw(_("Approved onboarding cases must have a total amount greater than zero."))
 
-	def _validate_immutable_fields(self) -> None:
+	def _validate_locked_fields(self) -> None:
 		if self.is_new():
 			return
 
 		previous_state = frappe.db.get_value(self.doctype, self.name, "workflow_state")
-		if not is_immutable_state(previous_state):
+		if not is_data_locked_state(previous_state) and not is_immutable_state(previous_state):
 			return
 
 		previous_doc = frappe.get_doc(self.doctype, self.name)
@@ -189,15 +205,23 @@ class StorageOnboarding(Document):
 			return
 
 		previous_state = frappe.db.get_value(self.doctype, self.name, "workflow_state")
+		action = getattr(self.flags, "workflow_action", None)
+
 		if (
-			previous_state != OnboardingState.PENDING_APPROVAL
-			and self.workflow_state == OnboardingState.PENDING_APPROVAL
+			action == WorkflowAction.SUBMIT_FOR_APPROVAL
+			or (
+				previous_state != OnboardingState.PENDING_APPROVAL
+				and self.workflow_state == OnboardingState.PENDING_APPROVAL
+			)
 		):
 			self.submitted_for_approval_on = now_datetime()
 
 		if (
-			previous_state != OnboardingState.APPROVED
-			and self.workflow_state == OnboardingState.APPROVED
+			action == WorkflowAction.APPROVE
+			or (
+				previous_state != OnboardingState.APPROVED
+				and self.workflow_state == OnboardingState.APPROVED
+			)
 		):
 			self.approved_by = frappe.session.user
 			self.approved_on = now_datetime()
