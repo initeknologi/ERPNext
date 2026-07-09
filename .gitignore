@@ -1,0 +1,15 @@
+# Temporary download artifacts
+drive_folder.html
+drive_file.html
+CryoCord_ERPFrappe_Assessment2.pdf
+
+# Python / Frappe (for future app development)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+node_modules/
+sites/
+logs/
+*.log
