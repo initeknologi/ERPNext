@@ -2,6 +2,8 @@
 
 Required assessment documentation for Storage Onboarding access control.
 
+Extended design rationale: [`DESIGN_RATIONALE.md`](DESIGN_RATIONALE.md)
+
 ## Design Principles
 
 1. **DocPerm (Role Permissions)** — baseline create/read/write flags per Frappe role
